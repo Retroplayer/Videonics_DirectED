@@ -1,0 +1,8 @@
+/Reference/
+__pycache__/
+*.pyc
+*.tbc
+*.ldf
+*.o
+DirectED-1.19.bin
+/DirectED-1.19.csv

@@ -1,0 +1,440 @@
+06C3 push    ax
+06C4 and     al, 2
+06C6 mov     ah, 0xd8
+06C8 je      0x6cc
+06CA mov     ah, 0x90
+06CC cli     
+06CD mov     al, byte ptr [0x78]
+06D0 and     al, 7
+06D2 or      al, ah
+06D4 mov     byte ptr [0x78], al
+06D7 out     0x78, al
+06D9 sti     
+06DA pop     ax
+06DB and     al, 4
+06DD je      0x6e2
+06DF or      ah, 8
+06E2 push    ax
+06E3 mov     al, ah
+06E5 or      al, 0
+06E7 out     0x7d, al
+06E9 push    cx
+06EA mov     ax, bx
+06EC mov     cl, 0xc
+06EE shr     bx, cl
+06F0 mov     cl, 4
+06F2 shl     ax, cl
+06F4 pop     cx
+06F5 add     ax, cx
+06F7 adc     bx, 0
+06FA push    ax
+06FB push    cs
+06FC mov     ax, 0x778
+06FF push    ax
+0700 push    es
+0701 push    di
+0702 xor     di, di
+0704 mov     es, di
+0706 cli     
+0707 pop     word ptr es:[di + 0x74]
+070B pop     word ptr es:[di + 0x76]
+070F pop     word ptr es:[di + 0x30]
+0713 pop     word ptr es:[di + 0x32]
+0717 in      al, 0x8f
+0719 or      al, 2
+071B out     0x8f, al
+071D mov     al, 1
+071F out     0x81, al
+0721 mov     ax, dx
+0723 dec     ax
+0724 out     0x82, al
+0726 mov     al, ah
+0728 out     0x83, al
+072A pop     ax
+072B out     0x84, al
+072D mov     al, ah
+072F out     0x85, al
+0731 mov     al, bl
+0733 out     0x86, al
+0735 pop     ax
+086C mov     si, 0x100
+086F xor     bx, bx
+0871 in      al, 0x78
+0873 test    al, 0x80
+0875 jne     0x891
+0877 mov     ax, word ptr [si]
+0879 xchg    al, ah
+087B test    ah, 0x80
+087E je      0x891
+0880 mov     cx, word ptr [0x128]
+0884 mov     word ptr [0x128], ax
+0887 cmp     ax, cx
+0889 je      0x890
+088B inc     cx
+088C cmp     ax, cx
+088E jne     0x891
+0890 inc     bx
+0891 mov     byte ptr [0x10f], bl
+0895 mov     ah, byte ptr [0x74]
+0899 dec     ah
+089B or      ah, ah
+089D je      0x8ab
+089F mov     ah, byte ptr [0x72]
+08A3 cmp     ah, byte ptr [0x73]
+08A7 ja      0x8ab
+08A9 inc     ah
+08AB or      bx, bx
+08AD jne     0x8c2
+08AF mov     ch, ah
+08B1 mov     ax, word ptr [si]
+08B3 or      ax, word ptr [si + 2]
+08B6 or      ax, word ptr [si + 4]
+08B9 mov     ah, ch
+08BB jne     0x8fd
+08BD xor     ah, ah
+08BF jmp     0x8fd
+08C1 nop     
+08C2 mov     ch, byte ptr [0x10e]
+08C6 mov     ah, 0
+08C8 mov     al, byte ptr [0x102]
+08CB mov     bx, 7
+08CE div     bl
+08D0 mov     bl, ah
+08D2 mov     al, byte ptr [0x105]
+08D5 mov     byte ptr [bx + 0x106], al
+08D9 mov     al, 1
+08DB mov     cl, bl
+08DD inc     cl
+08DF shl     al, cl
+08E1 or      ch, al
+08E3 mov     byte ptr [0x10e], ch
+08E7 cmp     ch, 0xfe
+08EA jne     0x8fb
+08EC push    si
+08ED mov     si, 0x106
+08F0 mov     cx, 7
+08F3 call    0xc11
+08F6 pop     si
+08F7 or      ah, ah
+08F9 jne     0x8e3
+08FB xor     ax, ax
+08FD cli     
+08FE mov     byte ptr [0x72], ah
+0902 mov     ax, word ptr [0x10e]
+0905 or      al, ah
+0907 cmp     al, 0xff
+0909 jne     0x929
+090B push    ds
+090C pop     es
+090D mov     di, 0x110
+0910 mov     cx, 0x10
+0913 rep movsb byte ptr es:[di], byte ptr [si]
+0915 mov     si, 0x110
+0918 mov     di, 0x120
+091B mov     al, byte ptr [si]
+091D and     al, 0x7f
+091F mov     byte ptr [di + 2], al
+0922 mov     ax, word ptr [si + 1]
+0925 xchg    al, ah
+0927 mov     word ptr [di], ax
+0929 sti     
+092A ret     
+092B sti     
+092C cld     
+092D pushaw  
+092E push    ds
+092F push    es
+0930 call    0xbf6
+0933 mov     al, byte ptr [0x43]
+0936 cmp     al, 1
+0938 jne     0x99f
+093A mov     al, byte ptr [0x10f]
+093D or      al, al
+093F je      0x99c
+0941 mov     dx, word ptr [0x103]
+0945 mov     ah, dh
+0947 and     ah, 0xe8
+094A cmp     ah, 0xc0
+094D jne     0x9cd
+094F mov     ah, byte ptr [0xe0]
+0953 cmp     ah, 0
+0956 je      0x968
+0958 mov     al, byte ptr [0x10e]
+095B cmp     al, 0xfe
+095D jne     0x9cd
+095F mov     al, byte ptr [0x106]
+0962 and     al, 0x7f
+0964 cmp     ah, al
+0966 jne     0x9cd
+0968 call    0xc8c
+096B mov     ax, word ptr [0x103]
+096E test    ah, 2
+0971 je      0x977
+0973 mov     word ptr [0xe], dx
+0977 call    0xca4
+097A mov     al, byte ptr es:[di]
+097D and     al, ah
+097F jne     0x9cd
+0981 mov     ah, 0xe0
+0983 mov     bx, dx
+0985 mov     cl, 5
+0987 shl     bx, cl
+0989 add     bx, word ptr [8]
+098D xor     cx, cx
+098F mov     dx, 0x200
+0992 push    cs
+0993 pop     es
+0994 mov     di, 0x92b
+0997 xor     al, al
+0999 call    0x6c3
+099C jmp     0x9cd
+099E nop     
+099F in      al, 0x78
+09A1 test    al, 0x80
+09A3 je      0x9bc
+09A5 mov     al, byte ptr [0x5c]
+09A8 inc     al
+09AA cmp     al, byte ptr [0x5d]
+09AE jbe     0x9b6
+09B0 mov     al, 0
+09B2 inc     byte ptr [0x12e]
+09B6 mov     byte ptr [0x5c], al
+09B9 jmp     0x9cd
+09BB nop     
+09BC mov     al, 0
+09BE mov     byte ptr [0x5c], al
+09C1 call    0xc8c
+09C4 call    0xca4
+09C7 or      ah, byte ptr es:[di]
+09CA mov     byte ptr es:[di], ah
+09CD pop     es
+09CE pop     ds
+09CF popaw   
+09D0 iret    
+0C8C push    ax
+0C8D mov     dx, word ptr [0x103]
+0C91 mov     ax, dx
+0C93 shr     ax, 1
+0C95 shr     ax, 1
+0C97 shr     ax, 1
+0C99 and     ax, 0x200
+0C9C and     dx, 0x1ff
+0CA0 or      dx, ax
+0CA2 pop     ax
+0CA3 ret     
+0CA4 and     dx, 0x3ff
+0CA8 push    bx
+0CA9 push    dx
+0CAA mov     bl, 0x7f
+0CAC mov     ax, word ptr [si + 0xc]
+0CAF and     ax, 0x4000
+0CB2 je      0xcbf
+0CB4 mov     bl, 7
+0CB6 test    dl, 1
+0CB9 je      0xcbd
+0CBB mov     bl, 0x70
+0CBD shr     dx, 1
+0CBF mov     ax, dx
+0CC1 mov     dx, 0x20
+0CC4 div     dl
+0CC6 mov     dl, ah
+0CC8 mov     ah, 0x30
+0CCA shl     al, 1
+0CCC mul     ah
+0CCE mov     es, word ptr [si + 0xc]
+0CD1 mov     di, 0x4b7
+0CD4 add     di, ax
+0CD6 add     di, dx
+0CD8 mov     ah, bl
+0CDA pop     dx
+0CDB pop     bx
+0CDC ret     
+0CF2 xor     ax, ax
+0CF4 mov     byte ptr [0], al
+0CF7 sti     
+0CF8 call    0xc19
+0CFB call    0xc29
+0CFE xor     ax, ax
+0D00 mov     word ptr [0xe], ax
+0D03 mov     byte ptr [0xb], al
+0D06 mov     ax, 0x1400
+0D09 int     0x10
+0D0B call    0xc6e
+0D0E mov     al, byte ptr [0xe1]
+0D11 or      al, al
+0D13 jne     0xd28
+0D15 call    0xbf6
+0D18 mov     word ptr [si + 0x1c], 0x90
+0D1D mov     ax, 0xa00
+0D20 mov     cx, 1
+0D23 int     0x10
+0D25 call    0xc6e
+0D28 cli     
+0D29 in      al, 0x21
+0D2B and     al, 0xbf
+0D2D out     0x21, al
+0D2F sti     
+0D30 call    0xa63
+0D33 mov     al, byte ptr [0x6f]
+0D36 or      al, al
+0D38 je      0xd30
+0D3A mov     al, 3
+0D3C mov     byte ptr [0x124], al
+0D3F call    0xc7d
+0D42 mov     al, byte ptr [0x10e]
+0D45 cmp     al, 0xfe
+0D47 jne     0xd30
+0D49 cli     
+0D4A in      al, 0x21
+0D4C or      al, 0x40
+0D4E out     0x21, al
+0D50 sti     
+0D51 mov     dl, byte ptr [0x106]
+0D55 call    0x19d
+0D58 call    0xc29
+0D5B call    0xc7d
+0D5E mov     al, 1
+0D60 mov     byte ptr [0xb], al
+0D63 call    0xbf6
+0D66 mov     al, byte ptr [0x6f]
+0D69 or      al, al
+0D6B jne     0xd72
+0D6D mov     byte ptr [0xe1], al
+0D70 jmp     0xcfe
+0D72 mov     cx, word ptr [0xe]
+0D76 or      cx, cx
+0D78 je      0xd63
+0D7A inc     cx
+0D7B mov     dx, cx
+0D7D dec     dx
+0D7E call    0xca4
+0D81 mov     al, byte ptr es:[di]
+0D84 and     al, ah
+0D86 je      0xd63
+0D88 loop    0xd7b
+0D8A jmp     0xe41
+0D8D mov     ax, 0x1400
+0D90 int     0x10
+0D92 call    0xc6e
+0D95 mov     al, 0x35
+0D97 out     0x61, al
+0D99 cld     
+0D9A cli     
+0D9B mov     al, 0xff
+0D9D out     0x60, al
+0D9F call    0xe25
+0DA2 cmp     al, 0x80
+0DA4 jne     0xd9f
+0DA6 call    0xe25
+0DA9 cmp     al, 0xff
+0DAB jne     0xe1d
+0DAD call    0xe25
+0DB0 cmp     al, 0xff
+0DB2 je      0xdad
+0DB4 cmp     al, 0x48
+0DB6 jne     0xdc5
+0DB8 mov     dl, 0x80
+0DBA call    0x19d
+0DBD call    0xc29
+0DC0 call    0xc6e
+0DC3 jmp     0xda6
+0DC5 cmp     al, 0x47
+0DC7 jne     0xddc
+0DC9 in      al, 0x61
+0DCB test    al, 2
+0DCD je      0xdc9
+0DCF and     al, 0x78
+0DD1 jne     0xe1d
+0DD3 mov     al, 0xfe
+0DD5 out     0x60, al
+0DD7 in      al, 0x60
+0DD9 jmp     0xe41
+0DDB nop     
+0DDC cmp     al, 0x4c
+0DDE jne     0xe1d
+0DE0 call    0xe36
+0DE3 mov     di, ax
+0DE5 call    0xe36
+0DE8 mov     bx, ax
+0DEA call    0xe36
+0DED mov     cx, ax
+0DEF call    0xe36
+0DF2 cmp     di, ax
+0DF4 jne     0xe1d
+0DF6 call    0xe36
+0DF9 cmp     bx, ax
+0DFB jne     0xe1d
+0DFD call    0xe36
+0E00 cmp     cx, ax
+0E02 jne     0xe1d
+0E04 add     bx, word ptr [8]
+0E08 mov     es, bx
+0E0A mov     ah, 0
+0E0C call    0xe25
+0E0F stosb   byte ptr es:[di], al
+0E10 xor     ah, al
+0E12 loop    0xe0c
+0E14 call    0xe25
+0E17 cmp     ah, al
+0E19 jne     0xe1d
+0E1B jmp     0xda6
+0E1D sti     
+0E1E mov     ax, 0x140f
+0E21 int     0x10
+0E23 jmp     0xe23
+0E25 in      al, 0x61
+0E27 test    al, 2
+0E29 je      0xe25
+0E2B and     al, 0x78
+0E2D jne     0xe1d
+0E2F mov     al, 0xff
+0E31 out     0x60, al
+0E33 in      al, 0x60
+0E35 ret     
+0E36 call    0xe25
+0E39 xchg    al, ah
+0E3B call    0xe25
+0E3E xchg    al, ah
+0E40 ret     
+0E41 sti     
+0E42 call    0xbde
+0E45 xor     ax, ax
+0E47 mov     byte ptr [0xb], al
+0E4A mov     byte ptr [0x124], al
+0E4D mov     word ptr [0x4e], 0x1961
+0E53 call    0xc19
+0E56 call    0xc6e
+0E59 call    0xa63
+0E5C cli     
+0E5D in      al, 0x21
+0E5F and     al, 0xfb
+0E61 out     0x21, al
+0E63 sti     
+0E64 xor     ax, ax
+0E66 mov     bx, word ptr [8]
+0E6A mov     dx, word ptr [2]
+0E6E mov     es, bx
+0E70 xor     di, di
+0E72 mov     cx, 0x100
+0E75 push    bx
+0E76 push    cx
+0E77 rep stosb byte ptr es:[di], al
+0E79 push    cs
+0E7A pop     ds
+0E7B mov     si, 0xea0
+0E7E xor     di, di
+0E80 mov     cx, 5
+0E83 push    cx
+0E84 rep movsw word ptr es:[di], word ptr [si]
+0E86 mov     ax, 0x100
+0E89 stosw   word ptr es:[di], ax
+0E8A pop     cx
+0E8B xchg    bx, ax
+0E8C stosw   word ptr es:[di], ax
+0E8D loop    0xe8b
+0E8F mov     word ptr es:[2], dx
+0E94 mov     si, 0xeaa
+0E97 mov     di, 0x50
+0E9A mov     cx, 3
+0E9D rep movsb byte ptr es:[di], byte ptr [si]
+0E9F retf    
