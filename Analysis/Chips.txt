@@ -1,0 +1,8 @@
+nec d70208l
+motorola s38fc004pg02
+mc1378
+cd74hct22106e
+
+nec d4464c
+nec d41256
+dallas ds1216
